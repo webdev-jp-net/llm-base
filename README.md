@@ -12,6 +12,7 @@ Claude Codeのエージェント運用ルールと制御機構の基盤。技術
 | `_llm-memories/`    | 実行記録。実体は追跡せず、`templates/` だけをバージョン管理する                              |
 | `.claude/hooks/`    | 必読ファイルの読了判定（read-gate）とMarkdownの整形・見出し検査                              |
 | `.claude/skills/`   | Issue起票・レビュー・リリース・ブランチ後始末などの手順書                                    |
+| `.claude/agents/`   | ドキュメントレビューを行うagentの定義                                                        |
 | `.claude/commands/` | スラッシュコマンド                                                                           |
 
 ## 前提
@@ -27,7 +28,7 @@ Claude Codeのエージェント運用ルールと制御機構の基盤。技術
 該当するスキルを使うときに必要になるもの。
 
 - **GitHub CLI（`gh`）** — Issue・PR・リリースを扱うスキル
-- **Codex CLI（`codex`）** — `code-review` / `doc-review`。`_llm-rules/self_improvement.md` は重要な成果物の検証をこれらに委ねているため、実質必須
+- **Codex CLI（`codex`）** — `code-review`。`_llm-rules/self_improvement.md` は重要な成果物の検証をこれに委ねているため、実質必須
 - **uv（`uvx`）** — `.mcp.json` のSerena
 
 `release` スキルはバージョンを `package.json` で管理する前提で書かれている。それ以外の言語・
